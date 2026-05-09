@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnPath — Online Learning Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand" onclick="showPage('home')">
+        <span class="nav-logo"><i class="ti ti-school"></i></span>
+        <span class="nav-title">LearnPath</span>
+      </a>
+      <div class="nav-links">
+        <a href="#" class="nav-link active" data-page="home"    onclick="showPage('home');return false">Home</a>
+        <a href="#" class="nav-link"         data-page="courses" onclick="showPage('courses');return false">Courses</a>
+        <a href="#" class="nav-link auth-only hidden" data-page="dashboard" onclick="showPage('dashboard');return false">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <div class="guest-only">
+          <button class="btn btn-ghost" onclick="openModal('login')">Log in</button>
+          <button class="btn btn-primary" onclick="openModal('signup')">Sign up free</button>
+        </div>
+        <div class="auth-only hidden" style="display:flex;align-items:center;gap:10px">
+          <button class="btn btn-ghost" onclick="showPage('dashboard')">
+            <i class="ti ti-layout-dashboard"></i> Dashboard
+          </button>
+          <div class="avatar-btn" id="user-avatar" onclick="toggleUserMenu()">LP</div>
+          <div class="user-menu hidden" id="user-menu">
+            <div class="user-menu-name" id="user-menu-name">Learner</div>
+            <a href="#" onclick="showPage('dashboard');toggleUserMenu();return false"><i class="ti ti-chart-bar"></i> My Dashboard</a>
+            <a href="#" onclick="showPage('courses');toggleUserMenu();return false"><i class="ti ti-books"></i> Browse Courses</a>
+            <hr />
+            <a href="#" onclick="logout();return false" class="danger"><i class="ti ti-logout"></i> Log out</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ TOAST ═══════════════ -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ═══════════════ PAGE: HOME ═══════════════ -->
+  <main id="page-home" class="page active">
+
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="hero-badge"><i class="ti ti-sparkles"></i> Collaborative learning, reimagined</span>
+        <h1>Learn anything, <span class="accent">anywhere</span>,<br>at your own pace</h1>
+        <p>Secure authentication, live virtual classes, interactive tools and progress tracking — one platform for instructors and learners.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="showPage('courses')">
+            <i class="ti ti-arrow-right"></i> Browse courses
+          </button>
+          <button class="btn btn-outline btn-lg" onclick="openModal('signup')">
+            <i class="ti ti-user-plus"></i> Join free
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-n">12,400+</span><span class="stat-l">Learners</span></div>
+          <div class="stat-sep"></div>
+          <div class="stat"><span class="stat-n">340</span><span class="stat-l">Courses</span></div>
+          <div class="stat-sep"></div>
+          <div class="stat"><span class="stat-n">98%</span><span class="stat-l">Satisfaction</span></div>
+          <div class="stat-sep"></div>
+          <div class="stat"><span class="stat-n">Multi-device</span><span class="stat-l">Web · iOS · Android</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <div class="section-header">
+        <h2>Everything you need to learn effectively</h2>
+        <p>Built with web technology — secure, scalable, and accessible on any device.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon green"><i class="ti ti-lock"></i></div>
+          <h3>Secure authentication</h3>
+          <p>JWT-based role access for learners, instructors, and admins with encrypted sessions.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon blue"><i class="ti ti-chart-line"></i></div>
+          <h3>Progress tracking</h3>
+          <p>Visual progress bars, completion badges, and personalised learning streaks.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon amber"><i class="ti ti-video"></i></div>
+          <h3>Live virtual classes</h3>
+          <p>Real-time sessions with screen sharing, Q&A, and recordings.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon pink"><i class="ti ti-messages"></i></div>
+          <h3>Discussion channels</h3>
+          <p>Per-course forums and direct messaging to foster peer collaboration.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon teal"><i class="ti ti-credit-card"></i></div>
+          <h3>Secure payments</h3>
+          <p>Multiple payment methods, invoice generation and subscription management.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon purple"><i class="ti ti-device-mobile"></i></div>
+          <h3>Multi-device access</h3>
+          <p>Optimised for desktop, tablet, and mobile — learn from anywhere.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-box">
+        <h2>Start your learning journey today</h2>
+        <p>Join thousands of learners. Free to sign up — courses start from ₹0.</p>
+        <button class="btn btn-white btn-lg" onclick="openModal('signup')">Create free account</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ PAGE: COURSES ═══════════════ -->
+  <main id="page-courses" class="page hidden">
+    <div class="page-header">
+      <div>
+        <h1>Course catalog</h1>
+        <p>Explore courses across tech, business, design, and more.</p>
+      </div>
+      <div class="catalog-controls">
+        <input type="text" class="search-input" id="course-search" placeholder="Search courses..." oninput="filterCourses()" />
+        <select class="select-input" id="tag-filter" onchange="filterCourses()">
+          <option value="">All categories</option>
+          <option>Tech</option>
+          <option>Programming</option>
+          <option>Design</option>
+          <option>Data</option>
+          <option>AI/ML</option>
+          <option>Mobile</option>
+          <option>Business</option>
+        </select>
+      </div>
+    </div>
+    <div id="courses-grid" class="courses-grid">
+      <div class="loading-spinner"><i class="ti ti-loader-2 spin"></i> Loading courses…</div>
+    </div>
+  </main>
+
+  <!-- ═══════════════ PAGE: DASHBOARD ═══════════════ -->
+  <main id="page-dashboard" class="page hidden">
+    <div class="page-header">
+      <div>
+        <h1>My dashboard</h1>
+        <p id="dash-welcome">Track your progress and pick up where you left off.</p>
+      </div>
+      <button class="btn btn-ghost" onclick="showPage('courses')"><i class="ti ti-plus"></i> Browse courses</button>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metric-row" id="metric-row">
+      <div class="metric-card">
+        <span class="metric-label">Enrolled</span>
+        <span class="metric-value" id="m-enrolled">—</span>
+        <span class="metric-sub">courses</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Completed</span>
+        <span class="metric-value green" id="m-completed">—</span>
+        <span class="metric-sub">with certificate</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Streak</span>
+        <span class="metric-value amber" id="m-streak">—</span>
+        <span class="metric-sub">days in a row</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Hours learned</span>
+        <span class="metric-value" id="m-hours">—</span>
+        <span class="metric-sub">this month</span>
+      </div>
+    </div>
+
+    <!-- Progress + Activity -->
+    <div class="dash-grid">
+      <div class="card" id="progress-card">
+        <div class="card-header"><i class="ti ti-progress"></i> In-progress courses</div>
+        <div id="progress-list"><p class="empty-state">Enrol in a course to see progress here.</p></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><i class="ti ti-timeline"></i> Recent activity</div>
+        <ul class="activity-list" id="activity-list">
+          <li><span class="dot green"></span>Logged in to LearnPath</li>
+          <li><span class="dot blue"></span>Browsed course catalog</li>
+          <li><span class="dot amber"></span>Profile created</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Course Player -->
+    <div class="card mt-24">
+      <div class="card-header"><i class="ti ti-player-play"></i> Continue learning</div>
+      <div id="player-area" class="player-area">
+        <div class="player-empty">
+          <i class="ti ti-books" style="font-size:40px;color:var(--text3)"></i>
+          <p>You're not enrolled in any course yet.</p>
+          <button class="btn btn-primary" onclick="showPage('courses')">Browse courses</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════ AUTH MODAL ═══════════════ -->
+  <div class="modal-overlay hidden" id="modal-overlay" onclick="overlayClose(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+      <h2 id="modal-title">Log in</h2>
+      <p id="modal-sub">Welcome back to LearnPath</p>
+      <div id="signup-name-field" class="form-group hidden">
+        <label>Full name</label>
+        <input type="text" id="auth-name" placeholder="Your full name" />
+      </div>
+      <div class="form-group">
+        <label>Email address</label>
+        <input type="email" id="auth-email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="auth-password" placeholder="••••••••" />
+      </div>
+      <p class="form-error hidden" id="auth-error"></p>
+      <button class="btn btn-primary btn-block" id="auth-btn" onclick="submitAuth()">Log in</button>
+      <p class="modal-switch" id="modal-switch">
+        Don't have an account? <a onclick="openModal('signup')">Sign up free</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-brand"><i class="ti ti-school"></i> LearnPath</span>
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Teach on LearnPath</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <span class="footer-tools">Built with VS Code · MongoDB Compass</span>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
